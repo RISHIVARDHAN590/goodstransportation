@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fixed & Optimized Tailwind CSS */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 221 39% 11%;
+
+    --primary: 214 84% 56%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 221 39% 11%;
+
+    --muted: 210 40% 98%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 24 95% 53%;
+    --accent-foreground: 0 0% 98%;
+
+    --success: 142 71% 45%;
+    --warning: 48 96% 53%;
+    --destructive: 0 84% 60%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 214 84% 56%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 221 39% 11%;
+    --foreground: 0 0% 98%;
+
+    --primary: 214 84% 56%;
+    --secondary: 221 39% 15%;
+    --muted: 221 39% 15%;
+
+    --accent: 24 95% 53%;
+
+    --border: 221 39% 15%;
+    --input: 221 39% 15%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-gray-200;
+  }
+
+  body {
+    @apply bg-white text-black font-sans antialiased;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition;
+  }
+
+  .card {
+    @apply bg-white shadow-md rounded-xl p-4;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out forwards;
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Custom utilities for Tracking page */
+.bg-gradient-hero {
+  background: linear-gradient(180deg, rgba(59,130,246,0.12), rgba(99,102,241,0.06));
+}
+
+.container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.text-foreground { color: hsl(var(--foreground)); }
+.text-muted-foreground { color: hsl(var(--muted-foreground)); }
+.text-primary { color: hsl(var(--primary)); }
+.text-primary-foreground { color: hsl(var(--primary-foreground)); }
+.bg-primary { background-color: hsl(var(--primary)); }
+.bg-muted { background-color: hsl(var(--muted)); }
+
+/* Tracking timeline styles */
+.tracking-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.timeline-step {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.timeline-icon {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timeline-line {
+  width: 2px;
+  background: linear-gradient(180deg, rgba(14,165,233,0.9), rgba(99,102,241,0.6));
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.timeline-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 1px 2px rgba(16,24,40,0.04);
+}
+
+/* Responsive tweaks */
+@media (min-width: 768px) {
+  .container { padding-left: 2rem; padding-right: 2rem; }
+}
+
+@media (max-width: 640px) {
+  .flex-1 { min-width: 0; }
+  .tracking-timeline { gap: 1rem; }
+}
+
